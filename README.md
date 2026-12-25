@@ -1,16 +1,36 @@
-# React + Vite
+# Blood Stock
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A blood inventory tracker that shows which blood groups are available, which are running low and which units are close to expiry.
 
-Currently, two official plugins are available:
+## Problem
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+When blood stock is recorded in registers or scattered spreadsheets, it is hard to see what is available right now. That can delay urgent requests and let units expire unused.
 
-## React Compiler
+## Solution
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Blood Stock keeps all units in one place, so staff can check availability and act on shortages early.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Stock by blood group (A, B, AB, O; Rh+ and Rh-) and component
+- Add, issue and discard units
+- Low-stock alerts
+- Expiry tracking, with the oldest usable units listed first
+- Search for available units by blood group
+
+## How it works
+
+1. Staff record each unit with its blood group, component, collection date and expiry date.
+2. The dashboard updates the available count.
+3. Issued, expired or discarded units are removed from available stock.
+4. An alert appears when a group falls below its minimum level.
+
+## Future scope
+
+- Donor registry and donation reminders
+- Requests from hospitals
+- Finding the nearest blood bank with available stock
+
+## Note
+
+This is a hackathon prototype and is not validated for clinical use. Compatibility testing and issue decisions must be made by qualified blood bank staff.
